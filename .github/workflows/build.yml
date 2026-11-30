@@ -11,7 +11,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
-      - uses: actions/setup-java@v4
+      - uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: 17
@@ -67,38 +67,11 @@ jobs:
           add = ''.join('    <uses-permission android:name="android.permission.%s" />\n' % x for x in ('VIBRATE', 'POST_NOTIFICATIONS', 'USE_EXACT_ALARM'))
           open(m, 'w').write(t.replace('</manifest>', add + '</manifest>'))
           EOF
-          cp -r android android_base
-      - name: Add focus blocker
-        if: ${{ hashFiles('FocusBlockerPlugin.java') != '' }}
-        continue-on-error: true
-        run: |
-          D=android/app/src/main/java/com/dlox/doit
-          cp FocusBlockerPlugin.java BlockService.java $D/
-          cp MainActivityFocus.java $D/MainActivity.java
-          python3 - <<'EOF'
-          m = 'android/app/src/main/AndroidManifest.xml'
-          t = open(m).read()
-          svc = '    <service android:name="com.dlox.doit.BlockService" android:exported="false" android:foregroundServiceType="specialUse">\n        <property android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE" android:value="focus_blocker" />\n    </service>\n    </application>'
-          t = t.replace('</application>', svc)
-          perms = ''.join('    <uses-permission android:name="android.permission.%s" />\n' % x for x in ('FOREGROUND_SERVICE', 'FOREGROUND_SERVICE_SPECIAL_USE', 'SYSTEM_ALERT_WINDOW', 'PACKAGE_USAGE_STATS'))
-          q = '    <queries>\n        <intent>\n            <action android:name="android.intent.action.MAIN" />\n            <category android:name="android.intent.category.LAUNCHER" />\n        </intent>\n        <intent>\n            <action android:name="android.intent.action.MAIN" />\n            <category android:name="android.intent.category.HOME" />\n        </intent>\n    </queries>\n'
-          open(m, 'w').write(t.replace('</manifest>', perms + q + '</manifest>'))
-          EOF
       - name: Build APK
         run: |
           cd android
           chmod +x gradlew
-          if ./gradlew assembleDebug; then
-            echo "Built WITH the app blocker." >> $GITHUB_STEP_SUMMARY
-          else
-            echo "The app blocker failed to compile, so this APK is built WITHOUT it." >> $GITHUB_STEP_SUMMARY
-            cd ..
-            rm -rf android
-            mv android_base android
-            cd android
-            chmod +x gradlew
-            ./gradlew assembleDebug
-          fi
+          ./gradlew assembleDebug
       - uses: actions/upload-artifact@v4
         with:
           name: Do-It-APK
