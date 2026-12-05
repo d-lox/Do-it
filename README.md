@@ -17,7 +17,7 @@ No corporate tracking, no annoying ads, and no bloated features—just a refined
 
 ## 🛠️ Tech Stack
 
-* **Framework:** Flutter / Dart (Android)
+* **Framework:** HTML AND JAVA (Android)
 * **Architecture:** Clean, modular local-first database state management
 * **Design:** Custom glassmorphism styling and sharp geometric minimalism
 
