@@ -67,6 +67,17 @@ jobs:
           add = ''.join('    <uses-permission android:name="android.permission.%s" />\n' % x for x in ('VIBRATE', 'POST_NOTIFICATIONS', 'USE_EXACT_ALARM'))
           open(m, 'w').write(t.replace('</manifest>', add + '</manifest>'))
           EOF
+      - name: Use permanent signing key
+        env:
+          KS: ${{ secrets.KEYSTORE_B64 }}
+        run: |
+          if [ -n "$KS" ]; then
+            mkdir -p ~/.android
+            echo "$KS" | base64 -d > ~/.android/debug.keystore
+            echo "Signed with your permanent key." >> $GITHUB_STEP_SUMMARY
+          else
+            echo "No signing key secret found, so this build uses a temporary key." >> $GITHUB_STEP_SUMMARY
+          fi
       - name: Build APK
         run: |
           cd android
