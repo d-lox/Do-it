@@ -1,28 +1,54 @@
-# Do It ⚡
+<div align="center">
 
-A clean, distraction-free task manager and focus suite designed for students who value privacy, speed, and aesthetics. 
+  <!-- App Header & Logo -->
+  <img src="bg.png" alt="Do It Logo" width="120" height="120" />
+  
+  <h1>✅ Do It</h1>
+  <p><b>A Focused Study Timer, Science Utility & Daily Execution Companion for Android</b></p>
 
-No corporate tracking, no annoying ads, and no bloated features—just a refined space to organize your day, run your focus sessions, and get things done.
+  <!-- Status & Release Badges -->
+  <p>
+    <img src="https://img.shields.io/badge/Platform-Android%20APK-3DDC84?style=for-the-badge&logo=android&logoColor=white" alt="Android" />
+    <img src="https://img.shields.io/badge/Engine-Capacitor-119EFF?style=for-the-badge&logo=capacitor&logoColor=white" alt="Capacitor" />
+    <img src="https://img.shields.io/badge/Stack-HTML%20%26%20Java-F7DF1E?style=for-the-badge" alt="Stack" />
+    <img src="https://img.shields.io/github/last-commit/<your-username>/<repo-name>?style=for-the-badge&color=8A2BE2" alt="Last Commit" />
+  </p>
 
----
-
-## ✨ Key Features
-
-* **Pure Focus Workflow:** Minimalist task tracking, habit building, and an integrated Pomodoro timer to keep you in the zone.
-* **The "Black Box" Aesthetic:** Crafted with deep obsidian dark modes, frosted glassmorphism (`BackdropFilter`), and high-contrast monochrome typography.
-* **Offline-First Privacy:** Your tasks and data stay locally on your device where they belong.
-* **Ecosystem Ready:** Built to seamlessly connect with local companion tools (like Synapse AI) via secure local Android intents and custom URI schemes (`doit://`).
-
----
-
-## 🛠️ Tech Stack
-
-* **Framework:** HTML AND JAVA (Android)
-* **Architecture:** Clean, modular local-first database state management
-* **Design:** Custom glassmorphism styling and sharp geometric minimalism
+</div>
 
 ---
 
-## 🚀 Status
-Version 1 is live and out in the wild! Version 2 codebase is currently in active development. Contributions, feedback, and ideas are always welcome.
+## 🛠️ Tech Stack & Workflow
 
+<div align="center">
+  <a href="https://skillicons.dev">
+    <img src="https://skillicons.dev/icons?i=html,java,nodejs,androidstudio,github,githubactions,linux&perline=7" alt="Tech Stack Icons" />
+  </a>
+</div>
+
+<br/>
+
+* **Structure & UI:** Lightweight **HTML** layout built for clear readability and fast rendering.
+* **Core Logic:** **Java** handling app logic, timers, utilities, and execution flow.
+* **Packaging:** Compiled into a standalone Android APK via **Capacitor** and **GitHub Actions**.
+
+---
+
+## ✨ Key Modules
+
+- ⏱️ **Subject Pomodoro Timer:** Structured focus and break intervals to keep daily study sessions on track.
+- 🧪 **Science & Study Utilities:** Quick calculation helpers (including chemistry & log lookup tools) right where you need them.
+- 📓 **Error Notebook & Journal:** Log tricky questions, recurring mistakes, and quick reflections in one place.
+- 🤖 **Study Coach Helper:** Fast guidance and review support without switching across multiple heavy apps.
+
+## 🚀 Build & Installation
+
+1. Open the **Actions** tab or **Releases** section in this repository.
+2. Download the latest built `.apk` file.
+3. Install on your Android device and start your session.
+
+---
+
+<div align="center">
+  <sub>Built with consistency by <b>dead lox</b> • Simple tools that actually get used.</sub>
+</div>
