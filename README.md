@@ -1,7 +1,7 @@
 <div align="center">
 
   <!-- App Header & Logo -->
-  <img src="bg.png" alt="Do It Logo" width="120" height="120" />
+  <img src="Logo.png" alt="Do It Logo" width="120" height="120" />
   
   <h1>✅ Do It</h1>
   <p><b>A Focused Study Timer, Science Utility & Daily Execution Companion for Android</b></p>
