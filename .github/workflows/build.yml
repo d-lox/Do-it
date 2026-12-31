@@ -17,8 +17,9 @@ jobs:
           java-version: 17
       - name: Prepare web files
         run: |
-          mkdir -p www
-          cp index.html www/
+          test -f www/index.html
+          test -f www/app.js
+          test -f www/styles.css
       - name: Create Android project
         run: |
           npm install
@@ -64,7 +65,7 @@ jobs:
           big.resize((96, 96), Image.LANCZOS).save(res + 'drawable/ic_stat_doit.png')
           m = 'android/app/src/main/AndroidManifest.xml'
           t = open(m).read()
-          add = ''.join('    <uses-permission android:name="android.permission.%s" />\n' % x for x in ('VIBRATE', 'POST_NOTIFICATIONS', 'USE_EXACT_ALARM'))
+          add = ''.join('    <uses-permission android:name="android.permission.%s" />\n' % x for x in ('VIBRATE', 'POST_NOTIFICATIONS', 'USE_EXACT_ALARM', 'SCHEDULE_EXACT_ALARM', 'RECEIVE_BOOT_COMPLETED'))
           open(m, 'w').write(t.replace('</manifest>', add + '</manifest>'))
           EOF
       - name: Use permanent signing key
